@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import argparse
+import os
 import re
 import sys
 import time
@@ -8,6 +9,7 @@ import unicodedata
 import warnings
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 import pandas as pd
@@ -19,6 +21,7 @@ from urllib3.util.ssl_ import create_urllib3_context
 
 
 DATA_DIR = Path(__file__).parent
+PROXY_HOSTS = {"backportal.bmsc.com.bo", "www.bancofie.com.bo"}
 TIMEZONE = ZoneInfo("America/La_Paz")
 REQUEST_TIMEOUT = (10, 30)
 REQUEST_HEADERS = {
@@ -65,9 +68,15 @@ class BCPAdapter(HTTPAdapter):
 
 def solicitar(method, url, headers=None, max_retries=3, verify=True):
     request_headers = {**REQUEST_HEADERS, **(headers or {})}
+    # Algunos bancos solo aceptan consultas desde Bolivia: para ellos se usa un proxy
+    # en esa red. BANCOS_PROXY viene de un secreto de Actions.
+    proxy = os.environ.get("BANCOS_PROXY", "")
+    usar_proxy = bool(proxy) and urlparse(url).hostname in PROXY_HOSTS
     for intento in range(max_retries + 1):
         try:
             with requests.Session() as session:
+                if usar_proxy:
+                    session.proxies = {"http": proxy, "https": proxy}
                 if url.startswith(URLS["banco_de_credito"]):
                     session.mount(URLS["banco_de_credito"], BCPAdapter())
                 with warnings.catch_warnings():

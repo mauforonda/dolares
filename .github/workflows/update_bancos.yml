@@ -32,11 +32,20 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Conectar a Tailscale
+        id: tailscale
+        continue-on-error: true
+        uses: tailscale/github-action@v3
+        with:
+          authkey: ${{ secrets.TS_AUTHKEY }}
+          tags: tag:ci
+
       - name: Actualizar cotizaciones
         id: actualizar
         continue-on-error: true
         env:
           DRY_RUN: ${{ inputs.dry_run }}
+          BANCOS_PROXY: ${{ secrets.HTTPS_PROXY }}
         run: |
           if [ "$DRY_RUN" = "true" ]; then
             ./datos/bancos/update_bancos.py --dry-run
