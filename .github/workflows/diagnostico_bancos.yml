@@ -1,0 +1,114 @@
+name: Diagnosticar banco
+
+# Reproduce la consulta de un solo banco, con el mismo entorno que la corrida real
+# (runner de GitHub, Tailscale y proxy en Bolivia). No modifica datos ni hace commit.
+on:
+  workflow_dispatch:
+    inputs:
+      banco:
+        description: "Función de banco a consultar"
+        required: true
+        type: choice
+        options:
+          - banco_bisa
+          - banco_de_credito
+          - banco_de_la_nacion_argentina
+          - banco_economico
+          - banco_fie
+          - banco_fortaleza
+          - banco_ganadero
+          - banco_mercantil_santa_cruz
+          - banco_nacional_de_bolivia
+          - banco_prodem
+          - banco_pyme_de_la_comunidad
+          - banco_solidario
+          - banco_union
+      volcar_html:
+        description: "Guardar la página principal del banco como artefacto"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: diagnostico-bancos
+  cancel-in-progress: false
+
+jobs:
+  diagnostico:
+    name: diagnosticar ${{ inputs.banco }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Conectar a Tailscale
+        id: tailscale
+        continue-on-error: true
+        uses: tailscale/github-action@v3
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      - name: Consultar banco
+        id: consultar
+        continue-on-error: true
+        env:
+          BANCO: ${{ inputs.banco }}
+          VOLCAR_HTML: ${{ inputs.volcar_html }}
+          BANCOS_PROXY: ${{ secrets.HTTPS_PROXY }}
+          OUT_DIR: ${{ runner.temp }}/diagnostico
+        run: |
+          mkdir -p "$OUT_DIR"
+          cd datos/bancos
+          python - <<'PY'
+          import os, sys, traceback
+          import update_bancos as u
+
+          nombre = os.environ["BANCO"]
+          out = os.environ["OUT_DIR"]
+          if nombre not in u.URLS:
+              print(f"Banco desconocido: {nombre}")
+              sys.exit(2)
+
+          if os.environ["VOLCAR_HTML"] == "true":
+              try:
+                  html = u.solicitar("GET", u.URLS[nombre]).text
+                  with open(os.path.join(out, "pagina.html"), "w", encoding="utf-8") as f:
+                      f.write(html)
+                  print(f"Página guardada: {len(html)} caracteres")
+              except Exception as error:
+                  print(f"No se pudo guardar la página: {type(error).__name__}: {error}")
+
+          try:
+              resultado = getattr(u, nombre)()
+              print(f"{nombre}: {resultado}")
+          except Exception:
+              traceback.print_exc()
+              sys.exit(1)
+          PY
+
+      - name: Subir resultados
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostico-${{ inputs.banco }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/diagnostico
+          if-no-files-found: ignore
+          retention-days: 14
