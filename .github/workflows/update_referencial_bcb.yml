@@ -28,12 +28,6 @@ jobs:
       - name: Actualizar
         run: |
           ./datos/referencial_bcb/update_referencial_bcb.py
-      - name: Sincronizar rutas CSV legacy
-        run: |
-          cp datos/referencial_bcb/compra.csv buy_oficial.csv
-          cp datos/referencial_bcb/venta.csv sell_oficial.csv
-          cp datos/referencial_bcb/compra_completo.csv buy_oficial_completo.csv
-          cp datos/referencial_bcb/compra_monto.csv buy_oficial_monto.csv
       - name: Commit
         run: |
           git config --global user.email "dolares-bot@example.com"

@@ -1,0 +1,25 @@
+{
+  "title": "Tipos de cambio en Bolivia",
+  "description": "Series históricas de tipos de cambio en Bolivia recopiladas desde 2024 (y serie referencial del BCB desde 2005): tipo de cambio informal USDT/BOB en Binance P2P (compra, venta y métricas de concentración y volumen del mercado), tipo de cambio oficial (TCO) y su detalle por banco, cotizaciones de bancos comerciales y tipo referencial del Banco Central de Bolivia.",
+  "upload_type": "dataset",
+  "creators": [
+    {
+      "name": "Foronda, Mauricio"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "language": "spa",
+  "keywords": [
+    "Bolivia",
+    "tipo de cambio",
+    "dólar",
+    "boliviano",
+    "USDT",
+    "Binance P2P",
+    "Banco Central de Bolivia",
+    "BCB",
+    "exchange rate",
+    "parallel exchange rate"
+  ],
+  "access_right": "open"
+}

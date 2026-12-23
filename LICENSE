@@ -1,0 +1,51 @@
+# Licencias
+
+Este repositorio utiliza dos licencias distintas según el tipo de archivo:
+
+- **Datos y documentación** (`datos/**/*.csv`, `readme.md` y demás documentación): **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
+- **Código** (`datos/**/*.py`, `vista/**`, `.github/workflows/*` y cualquier otro script): **MIT License**.
+
+## Fuentes de los datos
+
+Los registros originales provienen de fuentes públicas: ofertas del mercado P2P de Binance (USDT/BOB), publicaciones del Banco Central de Bolivia (BCB) y cotizaciones de bancos comerciales de Bolivia. La licencia CC BY 4.0 cubre la compilación histórica, agregaciones, estructura y documentación producidas en este repositorio, sin implicar respaldo ni afiliación con dichas entidades.
+
+---
+
+## Datos y documentación — CC BY 4.0
+
+Copyright (c) 2024-2026 Mauricio Foronda
+
+Esta obra está bajo una licencia Creative Commons Atribución 4.0 Internacional (CC BY 4.0).
+
+Usted es libre de:
+- **Compartir**: copiar y redistribuir el material en cualquier medio o formato para cualquier propósito, incluso comercialmente.
+- **Adaptar**: remezclar, transformar y construir a partir del material para cualquier propósito, incluso comercialmente.
+
+Bajo los siguientes términos:
+- **Atribución**: debe dar crédito de manera adecuada, brindar un enlace a la licencia e indicar si se han realizado cambios.
+
+Texto legal completo: https://creativecommons.org/licenses/by/4.0/legalcode
+
+---
+
+## Código — MIT License
+
+Copyright (c) 2024-2026 Mauricio Foronda
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

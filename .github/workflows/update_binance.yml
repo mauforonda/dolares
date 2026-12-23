@@ -19,12 +19,6 @@ jobs:
       - name: Update
         run: |
           ./datos/binance/update_binance.py
-      - name: Sync legacy CSV paths
-        run: |
-          cp datos/binance/compra.csv buy.csv
-          cp datos/binance/venta.csv sell.csv
-          cp datos/binance/compra_mercado.csv buy_extra.csv
-          cp datos/binance/venta_mercado.csv sell_extra.csv
       - name: Commit
         run: |
           git config --global user.email "dolares-bot@example.com"

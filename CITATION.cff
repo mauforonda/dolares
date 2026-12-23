@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+type: dataset
+title: "Tipos de cambio en Bolivia"
+message: "Si utiliza esta base de datos, cite la versión congelada publicada en Zenodo."
+authors:
+  - family-names: Foronda
+    given-names: Mauricio
+repository-code: "https://github.com/mauforonda/dolares"
+url: "https://mauforonda.github.io/dolares/"
+license: CC-BY-4.0
+keywords:
+  - Bolivia
+  - tipo de cambio
+  - dólar
+  - boliviano
+  - USDT
+  - Binance P2P
+  - Banco Central de Bolivia
+  - exchange rate

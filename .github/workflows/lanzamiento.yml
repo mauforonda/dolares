@@ -1,0 +1,113 @@
+name: Lanzamiento trimestral
+
+on:
+  schedule:
+    # Día 1 de enero, abril, julio y octubre a las 05:00 UTC (01:00 hora de Bolivia).
+    - cron: '0 5 1 1,4,7,10 *'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versión a publicar (ej. 2026-Q4). Vacío = trimestre recién cerrado.'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lanzamiento
+  cancel-in-progress: false
+
+jobs:
+  lanzar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Determinar versión y preparar notas
+        id: meta
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          python3 - <<'PY'
+          import csv
+          import datetime
+          import hashlib
+          import os
+          import re
+          from pathlib import Path
+
+          version = (os.environ.get("INPUT_VERSION") or "").strip()
+          if not version:
+              hoy = datetime.datetime.now(datetime.timezone.utc)
+              q = (hoy.month - 1) // 3
+              if q == 0:
+                  version = f"{hoy.year - 1}-Q4"
+              else:
+                  version = f"{hoy.year}-Q{q}"
+
+          if not re.fullmatch(r"\d{4}-Q[1-4]", version):
+              raise SystemExit(f"Formato de versión inválido (esperado YYYY-Q[1-4]): {version!r}")
+
+          filas_tabla = []
+          for ruta in sorted(Path("datos").rglob("*.csv")):
+              with ruta.open(encoding="utf-8", newline="") as f:
+                  lector = csv.reader(f)
+                  encabezado = next(lector, None)
+                  if not encabezado:
+                      continue
+                  primera = None
+                  ultima = None
+                  n = 0
+                  for fila in lector:
+                      if not fila:
+                          continue
+                      n += 1
+                      ts = fila[0]
+                      if primera is None or ts < primera:
+                          primera = ts
+                      if ultima is None or ts > ultima:
+                          ultima = ts
+              sha = hashlib.sha256(ruta.read_bytes()).hexdigest()[:12]
+              desde = (primera or "")[:10]
+              hasta = (ultima or "")[:10]
+              filas_tabla.append(f"| `{ruta.as_posix()}` | {n:,} | {desde} a {hasta} | `{sha}` |")
+
+          tabla_md = "\n".join(filas_tabla)
+          notas = f"""Corte trimestral `{version}` del repositorio **Tipos de cambio en Bolivia**.
+
+          ## Resumen de archivos en `datos/`
+
+          | Archivo | Filas | Cobertura | SHA-256 (12) |
+          |---|---:|---|---|
+          {tabla_md}
+
+          ## Licencia y citación
+
+          - **Datos y documentación**: CC BY 4.0 ([`LICENSE`](LICENSE)).
+          - **Código**: MIT ([`LICENSE`](LICENSE)).
+          - Para citas académicas, utilice el DOI asignado por Zenodo a esta versión (`{version}`).
+          """
+          notas = "\n".join(line[10:] if line.startswith("          ") else line for line in notas.splitlines()) + "\n"
+          Path("release_notes.md").write_text(notas, encoding="utf-8")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"version={version}\n")
+          print(f"Versión seleccionada: {version}")
+          PY
+
+      - name: Crear GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            echo "El release $VERSION ya existe; no se hace nada."
+            exit 0
+          fi
+          gh release create "$VERSION" \
+            --title "Tipos de cambio en Bolivia ($VERSION)" \
+            --notes-file release_notes.md \
+            --target "$GITHUB_SHA"
