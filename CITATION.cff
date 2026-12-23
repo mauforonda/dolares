@@ -7,6 +7,7 @@ authors:
     given-names: Mauricio
 repository-code: "https://github.com/mauforonda/dolares"
 url: "https://mauforonda.github.io/dolares/"
+doi: "10.5281/zenodo.25582906"
 license: CC-BY-4.0
 keywords:
   - Bolivia

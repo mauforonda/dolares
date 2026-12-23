@@ -1,5 +1,7 @@
 # Tipos de cambio en Bolivia
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25582906.svg)](https://doi.org/10.5281/zenodo.25582906)
+
 [Explorar datos](https://mauforonda.github.io/dolares/)
 
 ## Tipo informal del USDT a boliviano en Binance P2P
@@ -33,10 +35,10 @@ Para [compra](datos/bancos/compra.csv) y [venta](datos/bancos/venta.csv).
 - **Datos y documentación**: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (véase [`LICENSE`](LICENSE)).
 - **Código**: [MIT](LICENSE).
 
-Al cierre de cada trimestre (`YYYY-Q1` a `YYYY-Q4`) se publica una versión congelada en [GitHub Releases](https://github.com/mauforonda/dolares/releases) y se archiva en Zenodo con un DOI permanente. Cada versión contiene las series históricas completas acumuladas hasta el cierre de ese trimestre.
+Al cierre de cada trimestre (`YYYY-Q1` a `YYYY-Q4`) se publica una versión congelada en [GitHub Releases](https://github.com/mauforonda/dolares/releases) y se archiva en [Zenodo](https://doi.org/10.5281/zenodo.25582906) con un DOI permanente. Cada versión contiene las series históricas completas acumuladas hasta el cierre de ese trimestre.
 
-Para citar esta base de datos en un estudio académico, utilice el **DOI de la versión específica** empleada (disponible en Zenodo) en lugar de un commit suelto. Los metadatos de citación también están en [`CITATION.cff`](CITATION.cff).
+El DOI general del proyecto (que siempre apunta a la última versión) es [`10.5281/zenodo.25582906`](https://doi.org/10.5281/zenodo.25582906). Para citar esta base de datos en un estudio académico, utilice el **DOI de la versión específica** empleada (disponible en la ficha de Zenodo) en lugar de un commit suelto. Los metadatos de citación también están en [`CITATION.cff`](CITATION.cff).
 
 Ejemplo (APA):
 
-> Foronda, M. (2026). *Tipos de cambio en Bolivia* (Versión 2026-Q3) [Base de datos]. Zenodo. https://doi.org/10.5281/zenodo.XXXXXXX
+> Foronda, M. (2026). *Tipos de cambio en Bolivia* [Base de datos]. Zenodo. https://doi.org/10.5281/zenodo.25582906
