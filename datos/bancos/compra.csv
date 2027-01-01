@@ -1122,6 +1122,7 @@ timestamp,banco,valor
 2026-12-31,banco_nacional_de_bolivia,11.06
 2026-12-31,banco_pyme_de_la_comunidad,11.46
 2026-12-31,banco_solidario,10.67
+2027-01-01,banco_bisa,11.2
 2027-01-01,banco_de_credito,11.4
 2027-01-01,banco_de_la_nacion_argentina,11.2
 2027-01-01,banco_economico,10.9
@@ -1132,3 +1133,4 @@ timestamp,banco,valor
 2027-01-01,banco_nacional_de_bolivia,11.1
 2027-01-01,banco_pyme_de_la_comunidad,11.5
 2027-01-01,banco_solidario,10.67
+2027-01-01,banco_union,10.86
