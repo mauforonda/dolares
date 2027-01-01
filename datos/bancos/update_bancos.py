@@ -21,7 +21,11 @@ from urllib3.util.ssl_ import create_urllib3_context
 
 
 DATA_DIR = Path(__file__).parent
-PROXY_HOSTS = {"backportal.bmsc.com.bo", "www.bancofie.com.bo"}
+PROXY_HOSTS = {
+    "backportal.bmsc.com.bo",
+    "www.bancofie.com.bo",
+    "www.bancounion.com.bo",
+}
 TIMEZONE = ZoneInfo("America/La_Paz")
 REQUEST_TIMEOUT = (10, 30)
 REQUEST_HEADERS = {
@@ -67,7 +71,11 @@ class BCPAdapter(HTTPAdapter):
 
 
 def solicitar(method, url, headers=None, max_retries=3, verify=True):
-    request_headers = {**REQUEST_HEADERS, **(headers or {})}
+    request_headers = {
+        k: v
+        for k, v in {**REQUEST_HEADERS, **(headers or {})}.items()
+        if v is not None
+    }
     # Algunos bancos solo aceptan consultas desde Bolivia: para ellos se usa un proxy
     # en esa red. BANCOS_PROXY viene de un secreto de Actions.
     proxy = os.environ.get("BANCOS_PROXY", "")
@@ -97,8 +105,10 @@ def solicitar(method, url, headers=None, max_retries=3, verify=True):
             time.sleep(2**intento)
 
 
-def descargar(url, verify=True):
-    return BeautifulSoup(solicitar("GET", url, verify=verify).text, "html.parser")
+def descargar(url, verify=True, headers=None):
+    return BeautifulSoup(
+        solicitar("GET", url, headers=headers, verify=verify).text, "html.parser"
+    )
 
 
 def descargar_json(url, verify=True):
@@ -157,9 +167,10 @@ def cotizaciones_desde_elementos(elementos):
 
 
 def banco_bisa():
-    nodo = descargar(URLS["banco_bisa"]).select_one(
-        "section.marquee-container p.marquee-text"
-    )
+    # Akamai rechaza el User-Agent de Chrome cuando el cliente es requests.
+    nodo = descargar(
+        URLS["banco_bisa"], headers={"User-Agent": None}
+    ).select_one("section.marquee-container p.marquee-text")
     return cotizaciones_desde_texto(
         texto(nodo), r"d[oó]lar\s+compra", r"d[oó]lar\s+venta"
     )
